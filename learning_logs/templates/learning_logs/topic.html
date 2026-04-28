@@ -1,0 +1,41 @@
+{% extends 'learning_logs/base.html' %}
+
+{% block content %}
+
+<h2>📘 Topic: {{ topic }}</h2>
+
+<div style="margin-bottom: 20px;">
+    <a class="btn" href="{% url 'learning_logs:new_entry' topic.id %}">
+        ➕ Add New Entry
+    </a>
+</div>
+
+<p><strong>Entries:</strong></p>
+
+<ul style="list-style: none; padding: 0;">
+    {% for entry in entries %}
+        <li style="
+            background: #f7f9fc;
+            padding: 15px;
+            margin-bottom: 12px;
+            border-radius: 10px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+        ">
+            <small style="color: gray;">
+                {{ entry.date_added|date:'M d, Y H:i' }}
+            </small>
+
+            <p style="margin: 10px 0;">
+                {{ entry.text|linebreaks }}
+            </p>
+
+            <a class="btn" href="{% url 'learning_logs:edit_entry' entry.id %}">
+                ✏️ Edit
+            </a>
+        </li>
+    {% empty %}
+        <li style="color: gray;">There are no entries yet.</li>
+    {% endfor %}
+</ul>
+
+{% endblock content %}

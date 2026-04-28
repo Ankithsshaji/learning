@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Learning Log</title>
+
+    <style>
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            margin: 0;
+            background: linear-gradient(135deg, #eef2f7, #dfe9f3);
+        }
+
+        /* Top Navigation */
+        .navbar {
+            background: #1f2a44;
+            padding: 15px 25px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+
+        .navbar a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            padding: 8px 14px;
+            border-radius: 6px;
+            transition: 0.3s;
+        }
+
+        .navbar a:hover {
+            background: #3a4b73;
+        }
+
+        /* Main container card */
+        .container {
+            max-width: 850px;
+            margin: 40px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+
+        /* Headings */
+        h1, h2, h3, p {
+            color: #1f2a44;
+        }
+
+        /* Buttons style for links */
+        .btn {
+            display: inline-block;
+            padding: 8px 14px;
+            background: #1f2a44;
+            color: white;
+            border-radius: 6px;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background: #3a4b73;
+        }
+
+        /* List styling */
+        ul {
+            padding-left: 20px;
+        }
+
+        li {
+            margin-bottom: 12px;
+            padding: 10px;
+            background: #f7f9fc;
+            border-radius: 8px;
+        }
+
+        li:hover {
+            background: #eef3ff;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <div class="navbar">
+        <a href="{% url 'learning_logs:index' %}">🏠 Home</a>
+        <a href="{% url 'learning_logs:topics' %}">📚 Topics</a>
+    </div>
+
+    <!-- Page content -->
+    <div class="container">
+        {% block content %}{% endblock content %}
+    </div>
+
+</body>
+</html>
